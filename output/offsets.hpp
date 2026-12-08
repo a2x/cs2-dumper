@@ -1,5 +1,5 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-11-24 17:33:37.700932400 UTC
+// 2026-12-08 19:37:53.981484600 UTC
 
 #pragma once
 
@@ -21,7 +21,7 @@ namespace cs2_dumper {
             constexpr std::ptrdiff_t dwLocalPlayerPawn = 0x255EAB8;
             constexpr std::ptrdiff_t dwPlantedC4 = 0x24C4F68;
             constexpr std::ptrdiff_t dwPrediction = 0x255E9C0;
-            constexpr std::ptrdiff_t dwSensitivity = 0x255BBC8;
+            constexpr std::ptrdiff_t dwSensitivity = 0x255BC48;
             constexpr std::ptrdiff_t dwSensitivity_sensitivity = 0x58;
             constexpr std::ptrdiff_t dwServerConfirmedReservation = 0x2575748;
             constexpr std::ptrdiff_t dwViewAngles = 0x2574BE8;
@@ -31,7 +31,7 @@ namespace cs2_dumper {
         }
         // Module: engine2.dll
         namespace engine2_dll {
-            constexpr std::ptrdiff_t dwBuildNumber = 0x6B2D1C;
+            constexpr std::ptrdiff_t dwBuildNumber = 0x6B2D18;
             constexpr std::ptrdiff_t dwNetworkGameClient = 0x9AFB70;
             constexpr std::ptrdiff_t dwNetworkGameClient_clientTickCount = 0x398;
             constexpr std::ptrdiff_t dwNetworkGameClient_deltaTick = 0x24C;

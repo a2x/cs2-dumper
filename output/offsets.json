@@ -11,7 +11,7 @@
     "dwLocalPlayerPawn": 39185080,
     "dwPlantedC4": 38555496,
     "dwPrediction": 39184832,
-    "dwSensitivity": 39173064,
+    "dwSensitivity": 39173192,
     "dwSensitivity_sensitivity": 88,
     "dwServerConfirmedReservation": 39278408,
     "dwViewAngles": 39275496,
@@ -20,7 +20,7 @@
     "dwWeaponC4": 38546432
   },
   "engine2.dll": {
-    "dwBuildNumber": 7023900,
+    "dwBuildNumber": 7023896,
     "dwNetworkGameClient": 10156912,
     "dwNetworkGameClient_clientTickCount": 920,
     "dwNetworkGameClient_deltaTick": 588,

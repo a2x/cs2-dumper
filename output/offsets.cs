@@ -1,5 +1,5 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-11-24 17:33:37.700932400 UTC
+// 2026-12-08 19:37:53.981484600 UTC
 
 namespace CS2Dumper.Offsets {
     // Module: client.dll
@@ -15,7 +15,7 @@ namespace CS2Dumper.Offsets {
         public const nint dwLocalPlayerPawn = 0x255EAB8;
         public const nint dwPlantedC4 = 0x24C4F68;
         public const nint dwPrediction = 0x255E9C0;
-        public const nint dwSensitivity = 0x255BBC8;
+        public const nint dwSensitivity = 0x255BC48;
         public const nint dwSensitivity_sensitivity = 0x58;
         public const nint dwServerConfirmedReservation = 0x2575748;
         public const nint dwViewAngles = 0x2574BE8;
@@ -25,7 +25,7 @@ namespace CS2Dumper.Offsets {
     }
     // Module: engine2.dll
     public static class Engine2Dll {
-        public const nint dwBuildNumber = 0x6B2D1C;
+        public const nint dwBuildNumber = 0x6B2D18;
         public const nint dwNetworkGameClient = 0x9AFB70;
         public const nint dwNetworkGameClient_clientTickCount = 0x398;
         public const nint dwNetworkGameClient_deltaTick = 0x24C;
