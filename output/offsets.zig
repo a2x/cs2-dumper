@@ -1,5 +1,5 @@
 // Generated using https://github.com/a2x/cs2-dumper
-// 2026-11-24 17:33:37.700932400 UTC
+// 2026-12-08 19:37:53.981484600 UTC
 
 pub const cs2_dumper = struct {
     pub const offsets = struct {
@@ -16,7 +16,7 @@ pub const cs2_dumper = struct {
             pub const dwLocalPlayerPawn: usize = 0x255EAB8;
             pub const dwPlantedC4: usize = 0x24C4F68;
             pub const dwPrediction: usize = 0x255E9C0;
-            pub const dwSensitivity: usize = 0x255BBC8;
+            pub const dwSensitivity: usize = 0x255BC48;
             pub const dwSensitivity_sensitivity: usize = 0x58;
             pub const dwServerConfirmedReservation: usize = 0x2575748;
             pub const dwViewAngles: usize = 0x2574BE8;
@@ -26,7 +26,7 @@ pub const cs2_dumper = struct {
         };
         // Module: engine2.dll
         pub const engine2_dll = struct {
-            pub const dwBuildNumber: usize = 0x6B2D1C;
+            pub const dwBuildNumber: usize = 0x6B2D18;
             pub const dwNetworkGameClient: usize = 0x9AFB70;
             pub const dwNetworkGameClient_clientTickCount: usize = 0x398;
             pub const dwNetworkGameClient_deltaTick: usize = 0x24C;
