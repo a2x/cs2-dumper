@@ -2,3 +2,4 @@
 *.hpp linguist-detectable=false
 *.json linguist-detectable=false
 *.rs linguist-detectable=true
+*.zig linguist-detectable=false
