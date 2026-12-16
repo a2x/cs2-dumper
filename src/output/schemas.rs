@@ -135,23 +135,10 @@ impl CodeWriter for SchemaMap {
                                             .members
                                             .iter()
                                             .map(|member| {
-                                                let formatted_value = if (0..=i32::MAX as i64)
-                                                    .contains(&member.value)
-                                                {
-                                                    format!("{:#X}", member.value)
-                                                } else {
-                                                    let max_value = match type_name {
-                                                        "uint8_t" => 0xFFu64,
-                                                        "uint16_t" => 0xFFFFu64,
-                                                        "uint32_t" => 0xFFFFFFFFu64,
-                                                        "uint64_t" => 0xFFFFFFFFFFFFFFFFu64,
-                                                        _ => 0,
-                                                    };
+                                                let value =
+                                                    enum_value(member.value, enum_.alignment);
 
-                                                    format!("{:#X}", max_value)
-                                                };
-
-                                                format!("{} = {}", member.name, formatted_value)
+                                                format!("{} = {:#X}", member.name, value)
                                             })
                                             .collect::<Vec<_>>()
                                             .join(",\n");
@@ -328,21 +315,18 @@ impl CodeWriter for SchemaMap {
                                             .members
                                             .iter()
                                             .filter_map(|member| {
-                                                // Skip duplicate values.
-                                                if !used_values.insert(member.value) {
+                                                let value =
+                                                    enum_value(member.value, enum_.alignment);
+
+                                                if !used_values.insert(value) {
                                                     return None;
                                                 }
 
-                                                let formatted_value = if member.value == -1 {
-                                                    format!("{}::MAX", type_name)
+                                                Some(if member.value == -1 {
+                                                    format!("{} = {}::MAX", member.name, type_name)
                                                 } else {
-                                                    format!("{:#X}", member.value)
-                                                };
-
-                                                Some(format!(
-                                                    "{} = {}",
-                                                    member.name, formatted_value
-                                                ))
+                                                    format!("{} = {:#X}", member.name, value)
+                                                })
                                             })
                                             .collect::<Vec<_>>()
                                             .join(",\n");
@@ -522,6 +506,16 @@ fn write_metadata(fmt: &mut Formatter<'_>, metadata: &[ClassMetadata]) -> fmt::R
     Ok(())
 }
 
+fn enum_value(value: i64, alignment: u8) -> u64 {
+    match alignment {
+        1 => value as u8 as u64,
+        2 => value as u16 as u64,
+        4 => value as u32 as u64,
+        8 => value as u64,
+        _ => unreachable!(),
+    }
+}
+
 fn format_zig_enum_member_value(value: i64, type_name: &str) -> String {
     if value >= 0 {
         return format!("{:#X}", value);
@@ -536,4 +530,60 @@ fn format_zig_enum_member_value(value: i64, type_name: &str) -> String {
     };
 
     format!("{:#X}", wrapped_value)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::analysis::{Enum, EnumMember};
+
+    fn schema(alignment: u8, members: &[(&str, i64)]) -> SchemaMap {
+        let flags = Enum {
+            name: "Flags".into(),
+            alignment,
+            size: members.len() as u16,
+            members: members
+                .iter()
+                .map(|&(name, value)| EnumMember {
+                    name: name.into(),
+                    value,
+                })
+                .collect(),
+        };
+
+        SchemaMap::from([("example".into(), (vec![], vec![flags]))])
+    }
+
+    #[test]
+    fn cpp_preserves_high_bits_and_aliases() {
+        let mut out = String::new();
+        let mut fmt = Formatter::new(&mut out, 4);
+
+        schema(
+            4,
+            &[("High", 0x8000_0000), ("Mask", -2), ("Alias", 0xFFFF_FFFE)],
+        )
+        .write_hpp(&mut fmt)
+        .unwrap();
+        schema(8, &[("Wide", 0x1_0000_0000)])
+            .write_hpp(&mut fmt)
+            .unwrap();
+
+        assert!(out.contains("High = 0x80000000,"));
+        assert!(out.contains("Mask = 0xFFFFFFFE,"));
+        assert!(out.contains("Alias = 0xFFFFFFFE\n"));
+        assert!(out.contains("Wide = 0x100000000\n"));
+    }
+
+    #[test]
+    fn rust_deduplicates_after_conversion() {
+        let mut out = String::new();
+        schema(4, &[("Mask", -2), ("Alias", 0xFFFF_FFFE), ("All", -1)])
+            .write_rs(&mut Formatter::new(&mut out, 4))
+            .unwrap();
+
+        assert!(out.contains("Mask = 0xFFFFFFFE,"));
+        assert!(!out.contains("Alias"));
+        assert!(out.contains("All = u32::MAX"));
+    }
 }
